@@ -1,0 +1,215 @@
+{
+  "dataset": "NSL-KDD (KDDTrain+ / KDDTest+)",
+  "train_records": 137245,
+  "test_records": 11272,
+  "test_novel_attack_records": 2,
+  "features": 41,
+  "classes": [
+    "normal",
+    "dos",
+    "probe",
+    "r2l",
+    "u2r"
+  ],
+  "classifier": {
+    "model": "RandomForest (160 trees, balanced)",
+    "accuracy": 0.976,
+    "macro_f1": 0.9408,
+    "weighted_f1": 0.9756,
+    "report": {
+      "normal": {
+        "precision": 0.9627466774063632,
+        "recall": 0.9845551894563427,
+        "f1-score": 0.9735288128690694,
+        "support": 4856.0
+      },
+      "dos": {
+        "precision": 0.9957093054438187,
+        "recall": 0.9957093054438187,
+        "f1-score": 0.9957093054438187,
+        "support": 3729.0
+      },
+      "probe": {
+        "precision": 0.9624,
+        "recall": 0.9942148760330578,
+        "f1-score": 0.9780487804878049,
+        "support": 1210.0
+      },
+      "r2l": {
+        "precision": 0.98328025477707,
+        "recall": 0.896877269426289,
+        "f1-score": 0.9380934295480441,
+        "support": 1377.0
+      },
+      "u2r": {
+        "precision": 0.9859154929577465,
+        "recall": 0.7,
+        "f1-score": 0.8187134502923976,
+        "support": 100.0
+      },
+      "accuracy": 0.9760468417317246,
+      "macro avg": {
+        "precision": 0.9780103461169997,
+        "recall": 0.9142713280719017,
+        "f1-score": 0.940818755728227,
+        "support": 11272.0
+      },
+      "weighted avg": {
+        "precision": 0.9763280984394161,
+        "recall": 0.9760468417317246,
+        "f1-score": 0.9756494798792885,
+        "support": 11272.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        4781,
+        15,
+        40,
+        19,
+        1
+      ],
+      [
+        11,
+        3713,
+        5,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        1203,
+        0,
+        0
+      ],
+      [
+        141,
+        0,
+        1,
+        1235,
+        0
+      ],
+      [
+        27,
+        0,
+        1,
+        2,
+        70
+      ]
+    ]
+  },
+  "anomaly": {
+    "model": "IsolationForest (benign-only)",
+    "threshold": 0.498880003271622
+  },
+  "binary": {
+    "random_forest": {
+      "detection_rate": 0.9737,
+      "false_positive_rate": 0.0159,
+      "precision": 0.9878,
+      "accuracy": 0.9782
+    },
+    "isolation_forest": {
+      "detection_rate": 0.6443,
+      "false_positive_rate": 0.0257,
+      "precision": 0.9707,
+      "accuracy": 0.7865
+    },
+    "hybrid": {
+      "detection_rate": 0.9758,
+      "false_positive_rate": 0.0276,
+      "precision": 0.979,
+      "accuracy": 0.9744
+    }
+  },
+  "novel_attacks_detection": {
+    "random_forest": 1.0,
+    "hybrid": 1.0
+  },
+  "feature_importance": [
+    {
+      "feature": "service",
+      "importance": 0.1377
+    },
+    {
+      "feature": "src_bytes",
+      "importance": 0.0836
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "importance": 0.0557
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.0503
+    },
+    {
+      "feature": "flag",
+      "importance": 0.0492
+    },
+    {
+      "feature": "count",
+      "importance": 0.0468
+    },
+    {
+      "feature": "srv_count",
+      "importance": 0.0468
+    },
+    {
+      "feature": "dst_host_same_srv_rate",
+      "importance": 0.0466
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "importance": 0.046
+    },
+    {
+      "feature": "dst_host_serror_rate",
+      "importance": 0.0391
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "importance": 0.035
+    },
+    {
+      "feature": "protocol_type",
+      "importance": 0.0346
+    }
+  ],
+  "protocol": "deployed",
+  "official_benchmark": {
+    "classifier": {
+      "accuracy": 0.7415,
+      "macro_f1": 0.4723,
+      "weighted_f1": 0.6943
+    },
+    "binary": {
+      "random_forest": {
+        "detection_rate": 0.6019,
+        "false_positive_rate": 0.0272,
+        "precision": 0.967,
+        "accuracy": 0.7617
+      },
+      "isolation_forest": {
+        "detection_rate": 0.649,
+        "false_positive_rate": 0.0267,
+        "precision": 0.9698,
+        "accuracy": 0.7887
+      },
+      "hybrid": {
+        "detection_rate": 0.727,
+        "false_positive_rate": 0.0303,
+        "precision": 0.9695,
+        "accuracy": 0.8316
+      }
+    },
+    "novel_attacks_detection": {
+      "random_forest": 0.2288,
+      "hybrid": 0.6304
+    },
+    "test_novel_attack_records": 3750,
+    "test_records": 22544
+  },
+  "training_seconds": 30.9
+}

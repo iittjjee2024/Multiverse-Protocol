@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DOOMSDAY // Multiverse Protocol</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%98%A2</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/vendor/cytoscape.min.js"></script>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">&#x27C1;</div>
+    <div>
+      <div class="title">DOOMSDAY <span>// MULTIVERSE PROTOCOL</span></div>
+      <div class="subtitle">AI Network Defense &middot; Detect &rarr; Correlate &rarr; Simulate futures &rarr; Respond</div>
+    </div>
+  </div>
+  <div class="topctl">
+    <div class="clock" id="clock">T+0s</div>
+    <div class="defcon" id="defcon"><span class="lbl">THREAT LEVEL</span><span class="val" id="defconVal">5</span><span class="txt" id="defconTxt">NOMINAL</span></div>
+    <label class="switch" title="Autonomous response: run the multiverse and apply the best strategy automatically">
+      <input type="checkbox" id="autoToggle" /><span class="slider"></span><span class="switch-lbl">AUTO-RESPONSE</span>
+    </label>
+    <select id="speed" title="Simulation speed">
+      <option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option>
+    </select>
+    <button class="btn ghost" id="pauseBtn">Pause</button>
+    <button class="btn ghost" id="resetBtn">Reset</button>
+    <span class="conn" id="conn">&#9679; offline</span>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<main class="grid">
+  <section class="panel map-panel">
+    <div class="panel-head">
+      <h2>Live Network Map</h2>
+      <div class="legend">
+        <span><i class="dot healthy"></i>Healthy</span><span><i class="dot suspicious"></i>Suspicious</span>
+        <span><i class="dot under_attack"></i>Under attack</span><span><i class="dot compromised"></i>Compromised</span>
+        <span><i class="dot isolated"></i>Isolated</span><span><i class="dot encrypted"></i>Encrypted</span>
+        <span><i class="dot attacker"></i>Threat actor</span>
+      </div>
+    </div>
+    <div id="cy"></div>
+    <div class="map-hint">Click any device for details &amp; containment actions</div>
+  </section>
+
+  <section class="side">
+    <div class="panel">
+      <div class="panel-head"><h2>Attack Simulator <small>(red team)</small></h2></div>
+      <div class="scenarios">
+        <button class="scn" data-key="recon"><b>Port Scan</b><small>Probe &middot; T1046</small></button>
+        <button class="scn" data-key="bruteforce"><b>Brute Force</b><small>R2L &middot; T1110</small></button>
+        <button class="scn" data-key="ddos"><b>DDoS Flood</b><small>DoS &middot; T1498</small></button>
+        <button class="scn doom" data-key="doomsday"><b>&#9762; DOOMSDAY APT</b><small>Full kill chain &rarr; ransomware</small></button>
+      </div>
+      <div id="scnStatus" class="scn-status"></div>
+      <button class="btn ghost small" id="stopBtn">Stop all attacks</button>
+    </div>
+    <div class="panel alerts-panel">
+      <div class="panel-head"><h2>Threat Alerts</h2><span class="count" id="alertCount">0</span></div>
+      <div id="alerts" class="alerts"></div>
+    </div>
+  </section>
+
+  <section class="panel chart-panel">
+    <div class="panel-head"><h2>Traffic Analysis <small>(flows / tick)</small></h2></div>
+    <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+  </section>
+  <section class="panel events-panel">
+    <div class="panel-head"><h2>Attack Narration <small>(ground truth, red-team view)</small></h2></div>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<section class="panel tabs-panel">
+  <nav class="tabs">
+    <button class="tab active" data-tab="incidents">Incidents <span id="incCount" class="pill">0</span></button>
+    <button class="tab" data-tab="multiverse">&#x27C1; Multiverse Simulator</button>
+    <button class="tab" data-tab="model">AI Model</button>
+    <button class="tab" data-tab="response">Response Log</button>
+  </nav>
+  <div class="tab-body" id="tab-incidents"><div id="incidents" class="incidents"><div class="empty">No incidents. Launch an attack from the simulator.</div></div></div>
+  <div class="tab-body hidden" id="tab-multiverse"><div id="multiverse"><div class="empty">Select an incident and click <b>Open Multiverse</b> to fork the network into parallel futures.</div></div></div>
+  <div class="tab-body hidden" id="tab-model"><div id="model"></div></div>
+  <div class="tab-body hidden" id="tab-response"><div id="response"></div></div>
+</section>
+
+<div id="drawer" class="drawer hidden"></div>
+<div id="toasts" class="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
