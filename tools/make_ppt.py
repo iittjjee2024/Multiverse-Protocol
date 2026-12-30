@@ -78,7 +78,7 @@ def header(slide, num, title, kicker):
     text(slide, 0.6, 0.35, 9, 0.35, f"{num:02d}  //  {kicker.upper()}", size=12, color=ACC2, bold=True,
          font="Consolas")
     text(slide, 0.6, 0.65, 12, 0.7, title, size=30, bold=True)
-    text(slide, 9.6, 7.05, 3.4, 0.3, "DOOMSDAY // MULTIVERSE PROTOCOL", size=9, color=MUT, align=PP_ALIGN.RIGHT,
+    text(slide, 4.5, 7.05, 8.5, 0.3, "TEAM DYNAMICDUNES  //  DOOMSDAY MULTIVERSE PROTOCOL", size=9, color=MUT, align=PP_ALIGN.RIGHT,
          font="Consolas")
 
 
@@ -132,7 +132,7 @@ text(s, 0.8, 1.8, 11, 1.2, "DOOMSDAY", size=66, bold=True)
 text(s, 0.8, 2.85, 11, 0.8, "The Multiverse Protocol", size=36, bold=True, color=ACC2)
 text(s, 0.8, 3.8, 6.4, 1.4, "AI network defence that detects attacks, pinpoints compromised machines and "
      "simulates parallel futures to choose the best containment before acting.", size=17, color=TXT)
-text(s, 0.8, 5.5, 8, 0.4, "Team: <TEAM NAME>   |   Members: <NAMES>", size=14, color=MUT)
+text(s, 0.8, 5.4, 8, 0.5, [[("Team  ", {"color": MUT, "size": 14}), ("DynamicDunes", {"bold": True, "size": 22})]], size=14)
 text(s, 0.8, 5.9, 8, 0.4, "github.com/<your-org>/doomsday-multiverse", size=13, color=ACC, font="Consolas")
 
 # ============================================================== 1. Problem
@@ -338,6 +338,7 @@ text(s, 0.9, 3.4, 11.5, 0.6, "Every incident has many futures. We help you pick 
 text(s, 0.9, 4.6, 11.5, 0.4, "Live demo:  python run.py  →  http://localhost:8000", size=15, color=ACC,
      font="Consolas")
 text(s, 0.9, 5.05, 11.5, 0.4, "Questions?", size=15, color=MUT)
+text(s, 0.9, 6.3, 11.5, 0.5, [[("Team  ", {"color": MUT, "size": 14}), ("DynamicDunes", {"bold": True, "size": 20, "color": ACC2})]], size=14)
 
 out = ROOT / "docs" / "Doomsday_Multiverse_Protocol.pptx"
 prs.save(out)
