@@ -193,7 +193,7 @@ stat(s, 11.1, 6.0, 1.65, "1 click", "containment", WARN)
 
 # ============================================================== 3. Architecture
 s = prs.slides.add_slide(BLANK)
-header(s, 3, "Architecture & technology stack", "Technical architecture")
+header(s, 3, "Technology stack & architecture", "Technology stack used")
 
 
 def node(x, y, w, h, title, sub, color):
