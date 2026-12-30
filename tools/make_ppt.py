@@ -133,7 +133,7 @@ text(s, 0.8, 2.85, 11, 0.8, "The Multiverse Protocol", size=36, bold=True, color
 text(s, 0.8, 3.8, 6.4, 1.4, "AI network defence that detects attacks, pinpoints compromised machines and "
      "simulates parallel futures to choose the best containment before acting.", size=17, color=TXT)
 text(s, 0.8, 5.4, 8, 0.5, [[("Team  ", {"color": MUT, "size": 14}), ("DynamicDunes", {"bold": True, "size": 22})]], size=14)
-text(s, 0.8, 5.9, 8, 0.4, "github.com/<your-org>/doomsday-multiverse", size=13, color=ACC, font="Consolas")
+text(s, 0.8, 5.9, 8, 0.4, "github.com/iittjjee2024/Multiverse-Protocol", size=13, color=ACC, font="Consolas")
 
 # ============================================================== 1. Problem
 s = prs.slides.add_slide(BLANK)

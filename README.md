@@ -1,4 +1,4 @@
-# DOOMSDAY // The Multiverse Protocol
+﻿# DOOMSDAY // The Multiverse Protocol
 
 **Track 1: Project Doomsday.** An AI network defence prototype. It detects cyber attacks, identifies compromised machines and contains threats. Before it acts, it **forks the network into parallel universes** (one per response strategy), simulates each future, and recommends the one with the lowest total damage.
 
@@ -33,6 +33,8 @@ The live simulator only replays held-out records that the deployed model never t
 ## Quick start
 
 ```bash
+git clone https://github.com/iittjjee2024/Multiverse-Protocol.git
+cd Multiverse-Protocol
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (source .venv/bin/activate on Linux/macOS)
 pip install -r requirements.txt
